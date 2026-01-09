@@ -1,0 +1,323 @@
+/* Popup Backdrop */
+.popup-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 9998;
+  animation: fadeIn 0.3s ease-in-out;
+  backdrop-filter: blur(4px);
+}
+
+/* Popup Container */
+.popup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+/* Popup Content */
+.popup-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 1100px;
+  width: 100%;
+  height: auto;
+  max-height: 90vh;
+  overflow: hidden;
+  position: relative;
+  pointer-events: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  animation: slideUp 0.4s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Close Button */
+.popup-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: white;
+  border: none;
+  cursor: pointer;
+  color: #1f2937;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+}
+
+.popup-close-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.popup-close-btn:hover {
+  background-color: white;
+  color: #1f2937;
+}
+
+.popup-close-btn:hover svg {
+  transform: rotate(90deg);
+}
+
+.popup-close-btn:focus {
+  outline: 2px solid #7a0805;
+  outline-offset: 2px;
+}
+
+/* Popup Grid - Two Column Layout */
+.popup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+  height: 100%;
+}
+
+/* Left Column - Logo and Branding */
+.popup-left {
+  background: #FBF7E6;
+  padding: 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 90vh;
+}
+
+.popup-logo-container {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  display: block;
+  transform: scale(2);
+  transform-origin: center center;
+}
+
+.popup-slogan {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #7a0805;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.popup-description {
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+/* Right Column - Contact Form */
+.popup-right {
+  background: #7a0805;
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 90vh;
+}
+
+.popup-form-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.popup-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Popup form input fields - reduced height */
+.popup-form input[type="text"],
+.popup-form input[type="email"],
+.popup-form input[type="tel"],
+.popup-form input[type="date"] {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.875rem;
+  min-height: 2.5rem;
+}
+
+.popup-form textarea {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.875rem;
+  min-height: 5rem;
+}
+
+.popup-form label {
+  margin-bottom: 0.5rem !important;
+  font-size: 0.875rem;
+}
+
+.popup-form .space-y-4 > * + * {
+  margin-top: 0.75rem !important;
+}
+
+/* Popup form button styling - reduced height */
+.popup-form .btn-brand {
+  padding: 0.5rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  min-height: 2.5rem;
+}
+
+.popup-form .btn-brand .w-8 {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.popup-form .btn-brand svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.popup-form .space-y-4 > * + * {
+  margin-top: 1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 968px) {
+  .popup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-left {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .popup-right {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .popup-logo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .popup-slogan {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .popup-content {
+    max-width: 100%;
+    margin: 0.5rem;
+    max-height: 95vh;
+  }
+
+  .popup-left,
+  .popup-right {
+    max-height: 95vh;
+  }
+
+  .popup-left {
+    padding: 1.5rem 1rem;
+  }
+
+  .popup-right {
+    padding: 1.5rem 1rem;
+  }
+
+  .popup-logo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .popup-slogan {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .popup-description {
+    font-size: 0.75rem;
+  }
+
+  .popup-form-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Scrollbar styling for popup content */
+.popup-left::-webkit-scrollbar,
+.popup-right::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup-left::-webkit-scrollbar-track,
+.popup-right::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.popup-left::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+.popup-right::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.popup-left::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.popup-right::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}

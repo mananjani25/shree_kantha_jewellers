@@ -1,0 +1,27 @@
+/* Social Media Icon Hover Effect - Left to Right Fill */
+.social-icon-link {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .social-icon-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #F6CB0D;
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+    border-radius: 9999px;
+  }
+
+  .social-icon-link:hover::before {
+    left: 0;
+  }
+
+  .social-icon-link:hover {
+    transform: translateY(-2px);
+  }
+

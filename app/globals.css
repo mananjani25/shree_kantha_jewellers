@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import component-specific styles */
+@import './styles/components/animations.css';
+@import './styles/components/buttons.css';
+@import './styles/components/hero.css';
+@import './styles/components/social.css';
+@import './styles/components/loader.css';
+@import './styles/components/forms.css';
+@import './styles/components/header.css';
+@import './styles/components/whatsapp.css';
+@import './styles/components/popup.css';
+
+:root {
+  /* Brand Typography */
+  --font-lato: 'Lato', sans-serif;
+  --font-bell-mt: 'Bell MT', 'Bell MT Std', 'Baskerville Old Face', serif;
+  
+  /* Brand Colors - Generated from Tailwind config via plugin */
+  /* These are automatically generated from tailwind.config.ts */
+}
+
+/* Bell MT font fallback - system font */
+@font-face {
+  font-family: 'Bell MT';
+  src: local('Bell MT'), local('Bell MT Std');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Bell MT';
+  src: local('Bell MT Bold'), local('Bell MT Std Bold');
+  font-weight: bold;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Remove default borders/outlines from images and links */
+img {
+  border: 0;
+  outline: none;
+}
+
+a img {
+  border: 0;
+  outline: none;
+}
+
+a:focus img,
+a:active img {
+  outline: none;
+  border: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Performance optimization for smooth scrolling */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Enhanced smooth scrolling */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-lato);
+  color: #333;
+  background-color: var(--color-bg-light);
+  overflow-x: hidden;
+  /* Performance optimization */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Brand typography utilities */
+.font-primary {
+  font-family: var(--font-bell-mt), serif;
+}
+
+.font-secondary {
+  font-family: var(--font-lato), sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+

@@ -1,0 +1,338 @@
+/* Header - Height transition */
+header {
+  transition: height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              min-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Header Curved Background - White shape when semicircle is fixed */
+.header-curved-bg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 650px;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.header-curved-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  /* Creates a curved/cloud-like semicircle shape */
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Decorative lines extending from curved background */
+.header-line {
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  background: #7E261E;
+  z-index: 2;
+  opacity: 0.6;
+}
+
+.header-line-left {
+  left: -120px;
+  width: 100px;
+  transform: translateY(-50%);
+}
+
+.header-line-right {
+  right: -120px;
+  width: 100px;
+  transform: translateY(-50%);
+}
+
+/* Center Logo Text in Header */
+.header-center-logo {
+  z-index: 3;
+  pointer-events: none;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.header-logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.header-logo-title {
+  font-size: 1.75rem;
+  font-weight: normal;
+  font-style: italic;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 0.2rem;
+  color: #7E261E;
+  letter-spacing: 0.02em;
+}
+
+.header-logo-subtitle {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-align: center;
+  color: #7E261E;
+}
+
+/* Header Menu Button - Circular with MENU text */
+.header-menu-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .header-menu-button {
+    width: 55px;
+    height: 55px;
+  }
+}
+
+@media (min-width: 768px) {
+  .header-menu-button {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.header-menu-button:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+.header-menu-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.header-menu-line {
+  width: 20px;
+  height: 1px;
+  background: #7E261E;
+}
+
+.header-menu-text {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #7E261E;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Full Screen Menu Overlay */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-bg-light);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: menuFadeIn 0.3s ease-out;
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Close Button */
+.menu-close-button {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(126, 38, 30, 0.3);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.menu-close-button:hover {
+  border-color: #7E261E;
+  background: rgba(126, 38, 30, 0.05);
+}
+
+/* Menu Navigation */
+.menu-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.menu-link {
+  font-family: var(--font-bell-mt), serif;
+  font-size: 1.5rem;
+  font-weight: normal;
+  color: #7E261E;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.menu-link:hover {
+  color: #7E261E;
+  opacity: 0.7;
+}
+
+.menu-link-featured {
+  font-weight: normal;
+}
+
+.menu-star {
+  color: #7E261E;
+  font-size: 1rem;
+  margin-right: 0.25rem;
+}
+
+/* Language Selector */
+.menu-language {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-bell-mt), serif;
+  font-size: 1rem;
+  color: #7E261E;
+}
+
+.menu-lang-item {
+  background: none;
+  border: none;
+  font-family: var(--font-bell-mt), serif;
+  font-size: 1rem;
+  color: #7E261E;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.menu-lang-item:hover {
+  opacity: 0.7;
+}
+
+.menu-lang-active {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.menu-lang-separator {
+  color: #7E261E;
+  opacity: 0.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .header-logo-title {
+    font-size: 1.5rem;
+  }
+  
+  .header-logo-subtitle {
+    font-size: 0.6rem;
+  }
+  
+  .header-menu-button {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .header-menu-text {
+    font-size: 0.55rem;
+  }
+  
+  .header-line-left,
+  .header-line-right {
+    width: 80px;
+  }
+
+  .menu-overlay {
+    padding: 1.5rem;
+  }
+
+  .menu-close-button {
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 45px;
+    height: 45px;
+  }
+
+  .menu-link {
+    font-size: 1.25rem;
+    gap: 0.4rem;
+  }
+
+  .menu-language {
+    bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-link {
+    font-size: 1.1rem;
+  }
+
+  .menu-close-button {
+    width: 40px;
+    height: 40px;
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .menu-language {
+    bottom: 1rem;
+    font-size: 0.9rem;
+  }
+}
+
